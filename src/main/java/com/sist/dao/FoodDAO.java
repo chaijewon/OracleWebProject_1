@@ -113,6 +113,43 @@ public class FoodDAO {
 		   return total;
 	   }
 	   // 2. 상세보기 
+	   public FoodVO foodDetailData(int no)
+	   {
+		   FoodVO vo=new FoodVO();
+		   try
+		   {
+			   getConnection();
+			   String sql="SELECT no,name,poster,parking,score,time,theme,"
+					     +"address,phone,content,price,type "
+					     +"FROM food "
+					     +"WHERE no=?";
+			   ps=conn.prepareStatement(sql);
+			   ps.setInt(1, no);
+			   ResultSet rs=ps.executeQuery();
+			   rs.next();
+			   vo.setNo(rs.getInt(1));
+			   vo.setName(rs.getString(2));
+			   vo.setPoster("http://menupan.com"+rs.getString(3));
+			   vo.setParking(rs.getString(4));
+			   vo.setScore(rs.getDouble(5));
+			   vo.setTime(rs.getString(6));
+			   vo.setTheme(rs.getString(7));
+			   vo.setAddress(rs.getString(8));
+			   vo.setPhone(rs.getString(9));
+			   vo.setContent(rs.getString(10));
+			   vo.setPrice(rs.getString(11));
+			   vo.setType(rs.getString(12));
+			   rs.close();
+		   }catch(Exception ex)
+		   {
+			   ex.printStackTrace();
+		   }
+		   finally
+		   {
+			   disConnection();
+		   }
+		   return vo;
+	   }
 }
 
 
